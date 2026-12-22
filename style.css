@@ -1,0 +1,219 @@
+:root {
+  --green: #16a34a;
+  --green-dark: #14532d;
+  --green-mid: #15803d;
+  --green-soft: #dcfce7;
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #cbd5e1;
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --warn-text: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(20, 83, 45, 0.22);
+}
+
+header strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.lang-switch-btn {
+  width: auto;
+  margin-top: 0;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: transparent;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.lang-switch-btn.active {
+  background: #fff;
+  color: var(--green-dark);
+  border-color: #fff;
+}
+
+.container {
+  max-width: 480px;
+  margin: 20px auto 48px;
+  padding: 0 14px;
+}
+
+.page {
+  background: var(--surface);
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 22px 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.page h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: var(--text);
+}
+
+.page p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.row {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+label.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+label.row input[type="checkbox"] {
+  width: auto;
+  margin-top: 3px;
+  accent-color: var(--green);
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 8px 0 6px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+#simAmountText,
+#simPeriodText {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--green-mid);
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.99);
+}
+
+button.secondary {
+  background: #f1f5f9;
+  color: var(--text);
+  border: 1.5px solid var(--line);
+}
+
+.net-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.net-choice-btn.active {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: 2px solid var(--green-dark);
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25);
+}
+
+.summary-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.summary-box strong {
+  color: var(--green-dark);
+}
+
+#otpCountdown {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fefce8;
+  border: 1px solid #fde
