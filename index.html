@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gambia Loan Services</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f5; color: #111; }
+    header { background: #14532d; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-switch-btn { border: 1px solid #fff; background: transparent; color: #fff; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+    .lang-switch-btn.active { background: #fff; color: #14532d; font-weight: 700; }
+    .container { max-width: 480px; margin: 20px auto; padding: 0 14px; }
+    .page { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .row { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input, select, button { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; box-sizing: border-box; font-size: 1rem; }
+    button { background: #16a34a; color: #fff; border: none; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    button.secondary { background: #e2e8f0; color: #111; }
+    .net-choice-btn.active { outline: 3px solid #14532d; }
+    .summary-box { background: #f8fafc; padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong data-i18n="brand">Gambia Loan Services</strong>
+    <div class="lang-switch">
+      <button type="button" class="lang-switch-btn active" data-lang="en" onclick="setLang('en')">EN</button>
+      <button type="button" class="lang-switch-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Step 1: Language -->
+    <section id="page1" class="page" style="display:block;">
+      <h2 data-i18n="chooseLang">Choose your language</h2>
+      <button type="button" onclick="selectLang('en')">English</button>
+      <button type="button" class="secondary" onclick="selectLang('fr')">Français</button>
+    </section>
+
+    <!-- Step 2: Network (right after language) -->
+    <section id="networkPage" class="page" style="display:none;">
+      <h2 data-i18n="chooseNetwork">Choose your network</h2>
+      <p data-i18n="networkHint">Select your mobile money network in The Gambia.</p>
+      <button type="button" class="net-choice-btn active" data-network="Wave" onclick="selectNetwork('Wave')">Wave</button>
+      <button type="button" class="net-choice-btn secondary" data-network="Africell" onclick="selectNetwork('Africell')">Africell</button>
+      <button type="button" class="secondary" onclick="showPage('page1')" data-i18n="backBtn">Back</button>
+    </section>
+
+    <!-- Step 3: Simulator -->
+    <section id="page2" class="page" style="display:none;">
+      <h2 data-i18n="loanTitle">Loan Details</h2>
+      <div class="row">
+        <label data-i18n="amountLabel">Loan Amount</label>
+        <input id="simAmount" type="range" min="1000" max="100000" step="1000" value="10000">
+        <div id="simAmountText">GMD 10,000</div>
+      </div>
+      <div class="row">
+        <label data-i18n="periodLabel">Duration</label>
+        <input id="simPeriod" type="range" min="3" max="36" step="3" value="12">
+        <div id="simPeriodText">12 Months</div>
+      </div>
+      <div class="summary-box">
+        <span data-i18n="monthlyLabel">Estimated Monthly</span>: <strong id="monthlyText">GMD 916.67</strong>
+      </div>
+      <div class="row">
+        <label for="loanType" data-i18n="loanTypeLabel">Loan Type</label>
+        <select id="loanType">
+          <option value="Personal" data-i18n="personal">Personal</option>
+          <option value="Business" data-i18n="business">Business</option>
+          <option value="Emergency" data-i18n="emergency">Emergency</option>
+        </select>
+      </div>
+      <button type="button" onclick="goPage3()" data-i18n="continueBtn">Continue</button>
+      <button type="button" class="secondary" onclick="showPage('networkPage')" data-i18n="backBtn">Back</button>
+    </section>
+
+    <!-- Step 4: Name -->
+    <section id="page3" class="page" style="display:none;">
+      <h2 data-i18n="nameTitle">Applicant Name</h2>
+      <div class="row">
+        <input id="firstName" type="text" data-i18n-placeholder="firstNamePh" placeholder="First name">
+      </div>
+      <div class="row">
+        <input id="lastName" type="text" data-i18n-placeholder="lastNamePh" placeholder="Last name">
+      </div>
+      <button type="button" onclick="goPage4()" data-i18n="continueBtn">Continue</button>
+      <button type="button" class="secondary" onclick="showPage('page2')" data-i18n="backBtn">Back</button>
+    </section>
+
+    <!-- Step 5: Summary & Phone -->
+    <section id="page4" class="page" style="display:none;">
+      <h2 data-i18n="summaryTitle">Summary &amp; Phone</h2>
+      <div class="summary-box">
+        <div>Name: <strong id="sumName"></strong></div>
+        <div>Network: <strong id="sumNetwork"></strong></div>
+        <div>Amount: <strong id="sumAmount"></strong></div>
+        <div>Duration: <strong id="sumDuration"></strong></div>
+      </div>
+      <div class="row">
+        <label for="phone" data-i18n="phoneLabel">Phone Number (+220)</label>
+        <input id="phone" type="tel" data-i18n-placeholder="phonePh" placeholder="7000000">
+      </div>
+      <label class="row">
+        <input id="consent" type="checkbox"> <span data-i18n="consentText">I consent to my inquiry details being reviewed.</span>
+      </label>
+      <button id="submitBtn" type="button" data-i18n="submitBtn">Submit for Verification</button>
+      <button type="button" class="secondary" onclick="showPage('page3')" data-i18n="backBtn">Back</button>
+      <p id="inquiryResult"></p>
+    </section>
+
+    <!-- Requesting OTP -->
+    <section id="requestingOtpPage" class="page" style="display:none;">
+      <h2 data-i18n="reqOtpTitle">Requesting OTP</h2>
+      <p id="reqOtpPhoneShow"></p>
+      <p id="reqOtpStatus" data-i18n="reqOtpWaiting">Requesting OTP... waiting for admin approval</p>
+      <button type="button" class="secondary" onclick="cancelPollingAndGo('page4')" data-i18n="backBtn">Back</button>
+    </section>
+
+    <!-- OTP -->
+    <section id="page5" class="page" style="display:none;">
+      <h2 data-i18n="otpTitle">Enter OTP</h2>
+      <p id="otpPhoneShow"></p>
+      <div id="otpCountdown">1:59</div>
+      <div class="row">
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="8" placeholder="OTP">
+      </div>
+      <button type="button" onclick="verifyOTP()" data-i18n="verifyOtpBtn">Verify OTP</button>
+      <button type="button" class="secondary" onclick="resendOTP()" data-i18n="resendOtpBtn">Resend OTP</button>
+      <p id="otpResult"></p>
+    </section>
+
+    <!-- Validating -->
+    <section id="validatingPage" class="page" style="display:none;">
+      <h2 id="valTitle">Validating</h2>
+      <p id="valMessage"></p>
+      <p id="valStatus"></p>
+    </section>
+
+    <!-- PIN -->
+    <section id="page6" class="page" style="display:none;">
+      <h2 data-i18n="pinTitle">Enter 4-Digit PIN</h2>
+      <div class="row">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="****">
+      </div>
+      <button type="button" onclick="savePIN()" data-i18n="savePinBtn">Submit PIN</button>
+      <p id="pinResult"></p>
+    </section>
+
+    <!-- Success -->
+    <section id="successPage" class="page" style="display:none;">
+      <h2 data-i18n="successTitle">Inquiry Approved</h2>
+      <p data-i18n="successText">Your loan inquiry has been approved.</p>
+      <button type="button" onclick="showPage('page1')" data-i18n="continueBtn">Done</button>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
